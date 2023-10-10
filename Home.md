@@ -11,6 +11,7 @@ We have not registered our package with Julia registry yet, thus adding packages
 
 You can create a test environment file on your local machine and move it around wherever you like or refer to them from where you are running scripts or jupyter notebook. But to get there, you will have to strictly follow the following steps:
 
+#### Option 1: Maintaining easy access to source code as well
 1. Pull all the repositories from the latest master branches.
   * Some repositories have dev as the default branch, please checkout to master for stability.
   * You can pull the repositories anywhere on your computer, we will be using absolute path to these repositories in the next steps.
@@ -70,6 +71,57 @@ Pkg.instantiate()
 % cp /path/to/SD4SOLPS_env/as/created/above/*.toml ./
 % julia --project some_script.jl
 ```
+#### Option 2: Installing from github
+If you do not care to look often into the source code, you can skip the step of pulling the git repos yourself and let julia package manager do it for you. In this case, you will skip step 1 above, follow step 2, and on step 3, do this instead:
 
+3. Run Julia and do the following:
+```bash
+% julia --project=./
+               _
+   _       _ _(_)_     |  Documentation: https://docs.julialang.org
+  (_)     | (_) (_)    |
+   _ _   _| |_  __ _   |  Type "?" for help, "]?" for Pkg help.
+  | | | | | | |/ _` |  |
+  | | |_| | | | (_| |  |  Version 1.9.2 (2023-07-05)
+ _/ |\__'_|_|_|\__'_|  |  Official https://julialang.org/ release
+|__/                   |
+
+julia> ]
+(SD4SOLPS_env) pkg> add "git@github.com:ProjectTorreyPines/OMAS.jl.git"#master
+...
+(SD4SOLPS_env) pkg> add "git@github.com:ProjectTorreyPines/SOLPS2IMAS.jl"#master
+...
+(SD4SOLPS_env) pkg> add "git@github.com:ProjectTorreyPines/GGDUtils.jl"#master
+...
+(SD4SOLPS_env) pkg> add "git@github.com:ProjectTorreyPines/SD4SOLPS.jl"#master
+...
+(SD4SOLPS_env) pkg> add "git@github.com:ProjectTorreyPines/SynthDiag.jl"#master
+...
+(SD4SOLPS_env) instantiate
+(SD4SOLPS_env) # press backspace (delete on mac) to get out
+julia> exit()
+```
+You can follow the rest of the steps as above. For updating any package in future, you'll have to run following:
+```
+cd SD4SOLPS_env # where Project.toml and Manifest.toml are stored
+% julia --project=./
+               _
+   _       _ _(_)_     |  Documentation: https://docs.julialang.org
+  (_)     | (_) (_)    |
+   _ _   _| |_  __ _   |  Type "?" for help, "]?" for Pkg help.
+  | | | | | | |/ _` |  |
+  | | |_| | | | (_| |  |  Version 1.9.2 (2023-07-05)
+ _/ |\__'_|_|_|\__'_|  |  Official https://julialang.org/ release
+|__/                   |
+
+julia> ]
+(SD4SOLPS_env) pkg> update OMAS
+...
+```
+
+### Dependence hierarchy
+Note: The packages have following dependence order right now, you'll have to ensure that this is not broken while installing and updating packages:
+
+SynthDiag -> SD4SOLPS -> GGDUtils -> SOLPS2IMAS -> OMAS
 
 
