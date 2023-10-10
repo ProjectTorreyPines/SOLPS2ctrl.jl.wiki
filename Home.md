@@ -49,7 +49,7 @@ julia> ]
 (SD4SOLPS_env) pkg> dev /Users/gupta/Git/ProjectTorreyPines/SynthDiag.jl
 ...
 (SD4SOLPS_env) instantiate
-(SD4SOLPS_env) # press delete to get out
+(SD4SOLPS_env) # press backspace (delete on mac) to get out
 julia> exit()
 ```
  * Use your local paths to the pulled repos above.
