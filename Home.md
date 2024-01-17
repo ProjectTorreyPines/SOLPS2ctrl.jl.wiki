@@ -39,15 +39,15 @@ You can create a test environment file on your local machine and move it around 
 |__/                   |
 
 julia> ]
-(SD4SOLPS_env) pkg> dev /Users/gupta/Git/ProjectTorreyPines/OMAS.jl
+(SD4SOLPS_env) pkg> dev /local/path/to/ProjectTorreyPines/OMAS.jl
 ...
-(SD4SOLPS_env) pkg> dev /Users/gupta/Git/ProjectTorreyPines/SOLPS2IMAS.jl
+(SD4SOLPS_env) pkg> dev /local/path/to/ProjectTorreyPines/GGDUtils.jl
 ...
-(SD4SOLPS_env) pkg> dev /Users/gupta/Git/ProjectTorreyPines/GGDUtils.jl
+(SD4SOLPS_env) pkg> dev /local/path/to/ProjectTorreyPines/SOLPS2IMAS.jl
 ...
-(SD4SOLPS_env) pkg> dev /Users/gupta/Git/ProjectTorreyPines/SD4SOLPS.jl
+(SD4SOLPS_env) pkg> dev /local/path/to/ProjectTorreyPines/SynthDiag.jl
 ...
-(SD4SOLPS_env) pkg> dev /Users/gupta/Git/ProjectTorreyPines/SynthDiag.jl
+(SD4SOLPS_env) pkg> dev /local/path/to/ProjectTorreyPines/SD4SOLPS.jl
 ...
 (SD4SOLPS_env) instantiate
 (SD4SOLPS_env) # press backspace (delete on mac) to get out
@@ -59,17 +59,37 @@ julia> exit()
 ```
 % julia --project=/path/to/SD4SOLPS_env/as/created/above/ some_script.jl
 ```
-5. Or you can run a jupyter notebook (for this to work, you'll have to install IJulia package in your main environment, then select the Julia kernel after starting the notebook or opening it in VScode), and at the top cell:
-```python
-using Pkg;
-Pkg.activate("./")
-Pkg.instantiate()
-```
-6. You can also make copies of the `Project.toml` and `Manifest.toml` generated in your `SD4SOLPS_env` directory and pass it around to any other directory in your local machine. In that case, it will become easier to call the scripts:
+5. You can also make copies of the `Project.toml` and `Manifest.toml` generated in your `SD4SOLPS_env` directory and pass it around to any other directory in your local machine. In that case, it will become easier to call the scripts:
 ```
 % cd working_dir
 % cp /path/to/SD4SOLPS_env/as/created/above/*.toml ./
 % julia --project some_script.jl
+```
+6. Or you can run a jupyter notebook for inline visualization and testing your code.
+   * For this to work, you'll have to install IJulia package in your main environment (usually called @vx.x):
+```
+% julia
+               _
+   _       _ _(_)_     |  Documentation: https://docs.julialang.org
+  (_)     | (_) (_)    |
+   _ _   _| |_  __ _   |  Type "?" for help, "]?" for Pkg help.
+  | | | | | | |/ _` |  |
+  | | |_| | | | (_| |  |  Version 1.9.2 (2023-07-05)
+ _/ |\__'_|_|_|\__'_|  |  Official https://julialang.org/ release
+|__/                   |
+
+julia> ]
+(@v1.9) pkg> add IJulia
+(@v1.9) pkg> instantiate
+# press backspace (delete on mac) to get out
+(@v1.9) pkg> julia> exit()
+```
+   * Either get inside SD4SOLPS_env directory created above or get inside a working directory that contains the environment toml files created above.
+   * Then create any file with .ipynb extension and select the Julia kernel after starting the notebook or opening it in VScode), and at the top cell:
+```julia
+using Pkg;
+Pkg.activate("./")
+Pkg.instantiate()
 ```
 #### Option 2: Installing from github
 If you do not care to look often into the source code, you can skip the step of pulling the git repos yourself and let julia package manager do it for you. In this case, you will skip step 1 above, follow step 2, and on step 3, do this instead:
@@ -122,6 +142,6 @@ julia> ]
 ### Dependence hierarchy
 Note: The packages have following dependence order right now, you'll have to ensure that this is not broken while installing and updating packages:
 
-SynthDiag -> SD4SOLPS -> GGDUtils -> SOLPS2IMAS -> OMAS
+![DependencyHeirarcy drawio](https://github.com/ProjectTorreyPines/SD4SOLPS.jl/assets/29802951/4db068b2-92e3-46e6-82e0-f5410858f7f3)
 
 
