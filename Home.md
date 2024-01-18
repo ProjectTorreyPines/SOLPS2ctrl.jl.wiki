@@ -17,10 +17,11 @@ You can create a test environment file on your local machine and move it around 
 1. Pull all the repositories from the latest master branches.
   * Some repositories have dev as the default branch, please checkout to master for stability.
   * You can pull the repositories anywhere on your computer, we will be using absolute path to these repositories in the next steps.
+  * (Optional) The repositories have test case data associated with them which are stored in GA servers (iris or omega). To use the last line below, you'll require access to these servers. See [this page](https://github.com/ProjectTorreyPines/SOLPSTestSamples/blob/main/README.md) for more details.
   ```bash
   % git pull git@github.com:ProjectTorreyPines/SD4SOLPS.jl.git
   % git checkout master
-  % dvc pull
+  % dvc pull # optional
   ```
   * Please pull [OMAS.jl](https://github.com/ProjectTorreyPines/OMAS.jl/tree/master), [SOLPS2IMAS.jl](https://github.com/ProjectTorreyPines/SOLPS2IMAS.jl/tree/master), [GGDUtils.jl](https://github.com/ProjectTorreyPines/GGDUtils.jl/tree/master), [SD4SOLPS.jl](https://github.com/ProjectTorreyPines/SD4SOLPS.jl/tree/master), and [SynthDiag.jl](https://github.com/ProjectTorreyPines/SynthDiag.jl/tree/master).
 2. Create a test environment directory
