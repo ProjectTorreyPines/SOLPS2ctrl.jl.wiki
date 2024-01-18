@@ -144,6 +144,7 @@ julia> ]
 ### Dependence hierarchy
 Note: The packages have following dependence order right now, you'll have to ensure that this is not broken while installing and updating packages:
 
-![DependencyHeirarcy drawio](https://github.com/ProjectTorreyPines/SD4SOLPS.jl/assets/29802951/4db068b2-92e3-46e6-82e0-f5410858f7f3)
+![DependencyHeirarchy](https://github.com/ProjectTorreyPines/SD4SOLPS.jl/assets/29802951/697d07a7-10a6-4677-b680-2b89c8113ede)
+
 
 
