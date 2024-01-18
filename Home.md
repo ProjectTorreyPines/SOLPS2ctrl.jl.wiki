@@ -20,6 +20,7 @@ You can create a test environment file on your local machine and move it around 
   ```bash
   % git pull git@github.com:ProjectTorreyPines/SD4SOLPS.jl.git
   % git checkout master
+  % dvc pull
   ```
   * Please pull [OMAS.jl](https://github.com/ProjectTorreyPines/OMAS.jl/tree/master), [SOLPS2IMAS.jl](https://github.com/ProjectTorreyPines/SOLPS2IMAS.jl/tree/master), [GGDUtils.jl](https://github.com/ProjectTorreyPines/GGDUtils.jl/tree/master), [SD4SOLPS.jl](https://github.com/ProjectTorreyPines/SD4SOLPS.jl/tree/master), and [SynthDiag.jl](https://github.com/ProjectTorreyPines/SynthDiag.jl/tree/master).
 2. Create a test environment directory
