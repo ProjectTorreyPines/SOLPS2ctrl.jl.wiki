@@ -6,8 +6,6 @@ To run this notebook, you will require the following files placed in a `samples`
 
 SD4SOLPS_env
 * demo.ipynb
-* Manifest.toml
-* Project.toml
 * samples
   * [b2fgmtry](https://github.com/ProjectTorreyPines/SOLPS2IMAS.jl/blob/dev/samples/b2fgmtry.dvc)
   * [b2time.nc](https://github.com/ProjectTorreyPines/SOLPS2IMAS.jl/blob/dev/samples/b2time.nc.dvc)
