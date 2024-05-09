@@ -2,7 +2,7 @@
 ***
 # Synthetic Diagnostics from SOLPS data
 
-News: Minimal working set released on all repositories
+News: v1.0.0 released on all repositories. Please ensure you are using this version from now on. Previous versions will be deprecated.
 
 ## How to use:
 
